@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Data Table</title>
+    <style>
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { border: 1px solid #ddd; padding: 12px; text-align: left; }
+        th { background-color: #f4f4f4; }
+        img { width: 120px; height: 120px; object-fit: cover; border-radius: 8px; }
+        .personal-row { background-color: #e8f4fd; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <h2>User List from API</h2>
+    <table id="userTable">
+        <thead>
+            <tr>
+                <th>Picture</th>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Company</th>
+                <th>Address</th>
+                <th>Country</th>
+                <th>Zip</th>
+            </tr>
+        </thead>
+        <tbody id="tableBody">
+            </tbody>
+    </table>
+
+    <script>
+        const apiURL = 'https://fake-json-api.mock.beeceptor.com/users';
+
+        async function fetchUsers() {
+            try {
+                const response = await fetch(apiURL);
+                const users = await response.json();
+                const tableBody = document.getElementById('tableBody');
+
+                // 1. Loop through API data and create rows
+                users.forEach(user => {
+                    tableBody.innerHTML += createRow(user, false);
+                });
+
+                // 2. Append Personal Information at the end
+                const personalInfo = {
+                    photo: 'https://lh3.googleusercontent.com/a/ACg8ocLQT4FRtUfurIHVf6oGyVRI6gGXtGdJiExWqt4tUV2xMKHYqMnM=s515-c-no', // Replace with your photo URL
+                    id: '11',
+                    name: 'Sammer Lea R. Sampilo',
+                    email: 'sammerlea.sampilo@gmail.com',
+                    company: 'Northwestern Mindanao State College of Science and Technology',
+                    address: 'Villaba, Tangub City, Misamis Occidental',
+                    country: 'Philippines',
+                    zip: '7214'
+                };
+                tableBody.innerHTML += createRow(personalInfo, true);
+
+            } catch (error) {
+                console.error('Error fetching data:', error);
+            }
+        }
+
+        function createRow(data, isPersonal) {
+            return `
+                <tr class="${isPersonal ? 'personal-row' : ''}">
+                    <td><img src="${data.photo || data.picture}" alt="Profile"></td>
+                    <td>${data.id}</td>
+                    <td>${data.name}</td>
+                    <td>${data.email}</td>
+                    <td>${data.company}</td>
+                    <td>${data.address}</td>
+                    <td>${data.country}</td>
+                    <td>${data.zip}</td>
+                </tr>
+            `;
+        }
+
+        fetchUsers();
+    </script>
+</body>
+</html>
